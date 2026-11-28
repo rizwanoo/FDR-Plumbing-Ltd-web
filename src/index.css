@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --fdr-navy: #19364D;
+    --fdr-blue: #2879B5;
+    --fdr-teal: #2DA6A0;
+    --fdr-copper: #B97A53;
+    --fdr-silver: #B9C4CC;
+    --fdr-warm-white: #FBFAF7;
+    --fdr-stone: #EDF0EF;
+    --fdr-pale-blue: #E7EFF3;
+    --fdr-white: #FFFFFF;
+    --fdr-slate: #293943;
+    --fdr-graphite: #414C53;
+  }
+
+  html,
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: var(--fdr-slate);
+    background-color: var(--fdr-warm-white);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+    max-width: 100%;
+  }
+
+  h1, h2, h3, h4, h5, h6, .font-display {
+    font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+  /* Borderless editorial CTA styling */
+  .cta-borderless {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    background: transparent;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    padding: 0.75rem 0;
+    min-height: 44px;
+    font-family: "Inter", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: color 220ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cta-borderless::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0.45rem;
+    width: 100%;
+    height: 1.5px;
+    background-color: currentColor;
+    opacity: 0.85;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cta-borderless:hover::after,
+  .cta-borderless:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .cta-borderless svg {
+    transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .cta-borderless:hover svg,
+  .cta-borderless:focus-visible svg {
+    transform: translateX(5px);
+  }
+
+  .cta-borderless:focus-visible {
+    outline: 2px solid var(--fdr-teal);
+    outline-offset: 4px;
+  }
+
+  /* Subtle image zoom inside borderless frames */
+  .editorial-media-wrap {
+    overflow: hidden;
+    border-radius: 0;
+  }
+
+  .editorial-media-wrap img {
+    transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .editorial-media-wrap:hover img {
+    transform: scale(1.03);
+  }
+}
+
+/* Horizontal gallery scrollbar hiding with smooth touch scrolling */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .cta-borderless::after,
+  .cta-borderless svg,
+  .editorial-media-wrap img {
+    transition: none;
+  }
+}
