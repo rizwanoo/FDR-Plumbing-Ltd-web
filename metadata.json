@@ -1,0 +1,6 @@
+{
+  "name": "FDR Plumbing Ltd",
+  "description": "Official digital home of FDR Plumbing Ltd — residential and commercial plumbing installations, copper soldering, drainage, and repairs. Call 437-484-1714.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
